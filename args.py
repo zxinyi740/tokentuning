@@ -47,7 +47,8 @@ def get_args():
     parser.add_argument('--save_interval', type=int, default=5000, help='Checkpoint saving interval')
     parser.add_argument('--eval_interval', type=float, default=2000, help='Evaluation interval steps')
     parser.add_argument('--nosave', default=False, action='store_true', help='Disable saving checkpoints')
-    parser.add_argument('--save_dir', type=str, default='./save/', help='Directory to save checkpoints')
+    # parser.add_argument('--save_dir', type=str, default='./save/', help='Directory to save checkpoints')
+    parser.add_argument('--save_dir', type=str, default=None, help='Directory to save checkpoints')
     parser.add_argument('--log_dir', type=str, default='./log', help='Directory to save logs')
 
     # Evaluation settings
@@ -59,6 +60,13 @@ def get_args():
     args = parser.parse_args()
 
     # Create directories
+    # os.makedirs(args.save_dir, exist_ok=True)
+    # Auto-generate save directory based on model and dataset if not specified
+
+    if args.save_dir is None:
+        model_name = args.model_type.split('/')[-1] if '/' in args.model_type else args.model_type
+        args.save_dir = os.path.join('/disk8T/zxy/save/sage/', f'{model_name}_{args.dataset}_{args.method}')
+
     os.makedirs(args.save_dir, exist_ok=True)
     os.makedirs(args.log_dir, exist_ok=True)
 

@@ -201,6 +201,15 @@ class GLUECLSTrainer(Trainer):
 
         self.cumulative_accs = []
         self.cumulative__acts = []
+        
+        # Extract model name from model config
+        if hasattr(self.model, 'config') and hasattr(self.model.config, '_name_or_path'):
+            model_name = self.model.config._name_or_path.split('/')[-1]
+        elif hasattr(self.model, 'name_or_path'):
+            model_name = self.model.name_or_path.split('/')[-1]
+        else:
+            model_name = 'unknown_model'
+        self.model_name = model_name
 
     def calculate_attention_sparsity(self, eval_dataset):
         self.model.eval()
@@ -596,7 +605,7 @@ class GLUECLSTrainer(Trainer):
         
         self.cumulative_accs.append(acc)
         # write files 
-        with open(f'./figs/{self.dataset}_{self.method}_accs.txt', 'w') as f:
+        with open(f'./figs/{self.model_name}_{self.dataset}_{self.method}_accs.txt', 'w') as f:
             for acc in self.cumulative_accs:
                 f.write(f'{acc}\t')
             f.write('\n')

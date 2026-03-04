@@ -124,7 +124,7 @@ def main():
     # Initialize trainer
     log.info('Initializing trainer ...')
     training_args = Seq2SeqTrainingArguments(
-        output_dir="./results",
+        output_dir=args.save_dir,
         evaluation_strategy="steps",
         learning_rate=args.lr,
         per_device_train_batch_size=args.batch_size,
